@@ -1,0 +1,355 @@
+#CAREPLAN
+# Care Conductor care plan update emails (PRJ317876). Kafka in, email out: no file, no DocLib, no paper.
+
+local.CAREPLAN.spaceId=21000
+local.CAREPLAN.sendBatchDynamicEmailRequestToPENProcessHook.templateName=CarePlanUpdateEmailRequestToPEN
+local.CAREPLAN.sendBatchDynamicEmailRequestToPENProcessHook.uniqueFieldToGroupDocs=tin
+local.CAREPLAN.sendBatchDynamicEmailRequestToPENProcessHook.searchCriteria={\"spaceId\" : 21000, \"status\" : \"AVAILABLE\", \"metadata.tin\" : { \"$exists\" : true }, \"metadata.providerEmailId\" : { \"$exists\" : true, \"$ne\" : \"\" }, \"metadata.eDeliveryError\" : { \"$exists\" : false }, \"metadata.sendPENAPIRequest\" : { \"$ne\" : true }}
+local.CAREPLAN.sendBatchDynamicEmailRequestToPENProcessHook.searchWindow={\"start_date_offset\":{\"time_window\":\"72\",\"format\":\"Hours\"},\"end_date_offset\":{\"time_window\":\"0\",\"format\":\"Hours\"}}
+local.CAREPLAN.sendBatchDynamicEmailRequestToPENProcessHook.maxDocumentsOccurs=1000
+
+dev.CAREPLAN.spaceId=21000
+dev.CAREPLAN.sendBatchDynamicEmailRequestToPENProcessHook.templateName=CarePlanUpdateEmailRequestToPEN
+dev.CAREPLAN.sendBatchDynamicEmailRequestToPENProcessHook.uniqueFieldToGroupDocs=tin
+dev.CAREPLAN.sendBatchDynamicEmailRequestToPENProcessHook.searchCriteria={\"spaceId\" : 21000, \"status\" : \"AVAILABLE\", \"metadata.tin\" : { \"$exists\" : true }, \"metadata.providerEmailId\" : { \"$exists\" : true, \"$ne\" : \"\" }, \"metadata.eDeliveryError\" : { \"$exists\" : false }, \"metadata.sendPENAPIRequest\" : { \"$ne\" : true }}
+dev.CAREPLAN.sendBatchDynamicEmailRequestToPENProcessHook.searchWindow={\"start_date_offset\":{\"time_window\":\"72\",\"format\":\"Hours\"},\"end_date_offset\":{\"time_window\":\"0\",\"format\":\"Hours\"}}
+dev.CAREPLAN.sendBatchDynamicEmailRequestToPENProcessHook.maxDocumentsOccurs=1000
+
+qa.CAREPLAN.spaceId=21001
+qa.CAREPLAN.sendBatchDynamicEmailRequestToPENProcessHook.templateName=CarePlanUpdateEmailRequestToPEN
+qa.CAREPLAN.sendBatchDynamicEmailRequestToPENProcessHook.uniqueFieldToGroupDocs=tin
+qa.CAREPLAN.sendBatchDynamicEmailRequestToPENProcessHook.searchCriteria={\"spaceId\" : 21001, \"status\" : \"AVAILABLE\", \"metadata.tin\" : { \"$exists\" : true }, \"metadata.providerEmailId\" : { \"$exists\" : true, \"$ne\" : \"\" }, \"metadata.eDeliveryError\" : { \"$exists\" : false }, \"metadata.sendPENAPIRequest\" : { \"$ne\" : true }}
+qa.CAREPLAN.sendBatchDynamicEmailRequestToPENProcessHook.searchWindow={\"start_date_offset\":{\"time_window\":\"72\",\"format\":\"Hours\"},\"end_date_offset\":{\"time_window\":\"0\",\"format\":\"Hours\"}}
+qa.CAREPLAN.sendBatchDynamicEmailRequestToPENProcessHook.maxDocumentsOccurs=1000
+
+stage.CAREPLAN.spaceId=21002
+stage.CAREPLAN.sendBatchDynamicEmailRequestToPENProcessHook.templateName=CarePlanUpdateEmailRequestToPEN
+stage.CAREPLAN.sendBatchDynamicEmailRequestToPENProcessHook.uniqueFieldToGroupDocs=tin
+stage.CAREPLAN.sendBatchDynamicEmailRequestToPENProcessHook.searchCriteria={\"spaceId\" : 21002, \"status\" : \"AVAILABLE\", \"metadata.tin\" : { \"$exists\" : true }, \"metadata.providerEmailId\" : { \"$exists\" : true, \"$ne\" : \"\" }, \"metadata.eDeliveryError\" : { \"$exists\" : false }, \"metadata.sendPENAPIRequest\" : { \"$ne\" : true }}
+stage.CAREPLAN.sendBatchDynamicEmailRequestToPENProcessHook.searchWindow={\"start_date_offset\":{\"time_window\":\"72\",\"format\":\"Hours\"},\"end_date_offset\":{\"time_window\":\"0\",\"format\":\"Hours\"}}
+stage.CAREPLAN.sendBatchDynamicEmailRequestToPENProcessHook.maxDocumentsOccurs=1000
+
+prod.CAREPLAN.spaceId=21003
+prod.CAREPLAN.sendBatchDynamicEmailRequestToPENProcessHook.templateName=CarePlanUpdateEmailRequestToPEN
+prod.CAREPLAN.sendBatchDynamicEmailRequestToPENProcessHook.uniqueFieldToGroupDocs=tin
+prod.CAREPLAN.sendBatchDynamicEmailRequestToPENProcessHook.searchCriteria={\"spaceId\" : 21003, \"status\" : \"AVAILABLE\", \"metadata.tin\" : { \"$exists\" : true }, \"metadata.providerEmailId\" : { \"$exists\" : true, \"$ne\" : \"\" }, \"metadata.eDeliveryError\" : { \"$exists\" : false }, \"metadata.sendPENAPIRequest\" : { \"$ne\" : true }}
+prod.CAREPLAN.sendBatchDynamicEmailRequestToPENProcessHook.searchWindow={\"start_date_offset\":{\"time_window\":\"72\",\"format\":\"Hours\"},\"end_date_offset\":{\"time_window\":\"0\",\"format\":\"Hours\"}}
+prod.CAREPLAN.sendBatchDynamicEmailRequestToPENProcessHook.maxDocumentsOccurs=1000
+
+local.CAREPLAN.processConvertMetadataHook.searchCriteria={\"spaceId\" : 21000, \"status\" : \"NEW\"}
+local.CAREPLAN.processConvertMetadataHook.searchWindow={\"start_date_offset\":{\"time_window\":\"48\",\"format\":\"Hours\"},\"end_date_offset\":{\"time_window\":\"0\",\"format\":\"Hours\"}}
+local.CAREPLAN.processConvertMetadataHook.maxDocumentsOccurs=1000
+
+dev.CAREPLAN.processConvertMetadataHook.searchCriteria={\"spaceId\" : 21000, \"status\" : \"NEW\"}
+dev.CAREPLAN.processConvertMetadataHook.searchWindow={\"start_date_offset\":{\"time_window\":\"48\",\"format\":\"Hours\"},\"end_date_offset\":{\"time_window\":\"0\",\"format\":\"Hours\"}}
+dev.CAREPLAN.processConvertMetadataHook.maxDocumentsOccurs=1000
+
+qa.CAREPLAN.processConvertMetadataHook.searchCriteria={\"spaceId\" : 21001, \"status\" : \"NEW\"}
+qa.CAREPLAN.processConvertMetadataHook.searchWindow={\"start_date_offset\":{\"time_window\":\"48\",\"format\":\"Hours\"},\"end_date_offset\":{\"time_window\":\"0\",\"format\":\"Hours\"}}
+qa.CAREPLAN.processConvertMetadataHook.maxDocumentsOccurs=1000
+
+stage.CAREPLAN.processConvertMetadataHook.searchCriteria={\"spaceId\" : 21002, \"status\" : \"NEW\"}
+stage.CAREPLAN.processConvertMetadataHook.searchWindow={\"start_date_offset\":{\"time_window\":\"48\",\"format\":\"Hours\"},\"end_date_offset\":{\"time_window\":\"0\",\"format\":\"Hours\"}}
+stage.CAREPLAN.processConvertMetadataHook.maxDocumentsOccurs=1000
+
+prod.CAREPLAN.processConvertMetadataHook.searchCriteria={\"spaceId\" : 21003, \"status\" : \"NEW\"}
+prod.CAREPLAN.processConvertMetadataHook.searchWindow={\"start_date_offset\":{\"time_window\":\"48\",\"format\":\"Hours\"},\"end_date_offset\":{\"time_window\":\"0\",\"format\":\"Hours\"}}
+prod.CAREPLAN.processConvertMetadataHook.maxDocumentsOccurs=1000
+
+## PEN login for the sendBatchDynamicEmailRequestToPEN workflow. Copy the URL and scope from the same
+## environment's SSBCI hook. Never commit the app id or secret: type them when the script asks.
+local.PENOauthUrl=TODO_COPY_FROM_SSBCI_HOOK
+dev.PENOauthUrl=TODO_COPY_FROM_SSBCI_HOOK
+qa.PENOauthUrl=TODO_COPY_FROM_SSBCI_HOOK
+stage.PENOauthUrl=https://api-stg.uhg.com/oauth2/token
+prod.PENOauthUrl=TODO_COPY_FROM_SSBCI_HOOK
+
+local.PENScope=TODO_COPY_FROM_SSBCI_HOOK
+dev.PENScope=TODO_COPY_FROM_SSBCI_HOOK
+qa.PENScope=TODO_COPY_FROM_SSBCI_HOOK
+stage.PENScope=https://api.uhg.com/.default
+prod.PENScope=TODO_COPY_FROM_SSBCI_HOOK
+
+local.PENAppId=[REDACTED]
+dev.PENAppId=[REDACTED]
+qa.PENAppId=[REDACTED]
+stage.PENAppId=[REDACTED]
+prod.PENAppId=[REDACTED]
+
+local.PENAppSecret=
+dev.PENAppSecret=
+qa.PENAppSecret=
+stage.PENAppSecret=
+prod.PENAppSecret=
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  #!/bin/bash
+
+# Creates the cron hook that runs activiti's sendBatchDynamicEmailRequestToPEN workflow for one client.
+# Run it from hooks/scripts. Needs curl and jq.
+#   Ask for everything:   ./createBatchDynamicEmailToPENHook.sh
+#   No questions:         PEN_APP_ID=... PEN_APP_SECRET=... ./createBatchDynamicEmailToPENHook.sh false <logFile> <environment> <client>
+# The PEN app id and secret are never committed. They come from PEN_APP_ID / PEN_APP_SECRET,
+# then elgsHook.properties, and otherwise the script asks for them.
+
+function prop {
+	grep "^\\s*${1}=" elgsHook.properties | cut -d'=' -f2-
+}
+
+hookName=sendBatchDynamicEmailRequestToPENProcessHook
+grant_type=client_credentials
+
+if [[ -z "$*" ]]; then
+	echo
+	read -p "Enter environment (local or dev or qa or stage or prod): " ENVIRO
+	echo
+	read -p "Enter client (CAREPLAN): " inpClientName
+	ACKNOWLEDGE_PROMPTS=true
+else
+	ACKNOWLEDGE_PROMPTS=$1
+	if [[ $ACKNOWLEDGE_PROMPTS == false ]]; then
+		COMP="yes"
+	fi
+	FILE_NAME=$2
+	ENVIRO=$3
+	inpClientName=$4
+	shift "$#"
+fi
+
+if [[ ( $ENVIRO == local || $ENVIRO == dev || $ENVIRO == qa || $ENVIRO == stage || $ENVIRO == prod ) && ( $inpClientName == CAREPLAN ) ]]; then
+	HOST_URL=$(prop ${ENVIRO}.HOST_URL)
+	inpConfigSpaceId=$(prop ${ENVIRO}.${inpClientName}.spaceId)
+	templateName=$(prop ${ENVIRO}.${inpClientName}.${hookName}.templateName)
+	uniqueFieldToGroupDocs=$(prop ${ENVIRO}.${inpClientName}.${hookName}.uniqueFieldToGroupDocs)
+	searchCriteria=$(prop ${ENVIRO}.${inpClientName}.${hookName}.searchCriteria)
+	searchWindow=$(prop ${ENVIRO}.${inpClientName}.${hookName}.searchWindow)
+	maxDocumentsOccurs=$(prop ${ENVIRO}.${inpClientName}.${hookName}.maxDocumentsOccurs)
+	penOauthUrl=$(prop ${ENVIRO}.PENOauthUrl)
+	penScope=$(prop ${ENVIRO}.PENScope)
+	penAppId=${PEN_APP_ID:-$(prop ${ENVIRO}.PENAppId)}
+	penAppSecret=${PEN_APP_SECRET:-$(prop ${ENVIRO}.PENAppSecret)}
+else
+	echo "Try again"
+	exit 0
+fi
+
+# Ask for the PEN login only when it is not set and someone is at the keyboard.
+if [[ $ACKNOWLEDGE_PROMPTS == true ]]; then
+	if [[ -z "$penAppId" || "$penAppId" == "[REDACTED]" ]]; then
+		read -p "Enter PEN app id for $ENVIRO: " penAppId
+	fi
+	if [[ -z "$penAppSecret" || "$penAppSecret" == "[REDACTED]" ]]; then
+		read -s -p "Enter PEN app secret for $ENVIRO (not shown): " penAppSecret
+		echo
+	fi
+fi
+
+# Stop before calling anything if a value is missing or still a placeholder.
+for name in HOST_URL inpConfigSpaceId templateName uniqueFieldToGroupDocs searchCriteria searchWindow maxDocumentsOccurs penOauthUrl penScope penAppId penAppSecret; do
+	value="${!name}"
+	if [[ -z "$value" || "$value" == "[REDACTED]" || "$value" == TODO_* ]]; then
+		echo "Missing value for $name. Please verify ${ENVIRO}.${inpClientName}.${hookName}.* and ${ENVIRO}.PEN* entries in elgsHook.properties"
+		exit 1
+	fi
+done
+if [[ ! $inpConfigSpaceId =~ ^[0-9]+$ || ! $maxDocumentsOccurs =~ ^[0-9]+$ ]]; then
+	echo "spaceId and maxDocumentsOccurs must be whole numbers."
+	exit 1
+fi
+
+echo
+echo "HOST_URL=$HOST_URL"
+echo "hookName=$hookName"
+echo "inpConfigSpaceId=$inpConfigSpaceId"
+echo "template_name=$templateName"
+echo "UniqueFieldToGroupDocs=$uniqueFieldToGroupDocs"
+echo "search_criteria=$searchCriteria"
+echo "search_window=$searchWindow"
+echo "maxDocumentsOccurs=$maxDocumentsOccurs"
+echo "PENOauthUrl=$penOauthUrl"
+echo "PENScope=$penScope"
+echo "PENAppId and PENAppSecret: set (not printed)"
+
+# The hook carries no schedule: the cron runner decides when cron hooks run.
+# skipDocumentGrouping is "false" so each TIN gets one email with its update count.
+# document_update_flag_*, maxRetries and retrySleepTime match createProviderEmailNotificationHook.sh and the
+# live SSBCI hook; the batch workflow itself does not read them.
+POSTPAYLOAD='{
+	"hook" : {
+		"name" : "'"${hookName}"'",
+		"hook_type" : "cron",
+		"hook_object" : "cronObject",
+		"action" : {
+			"type" : "workflow",
+			"config" : {
+				"process_key" : "sendBatchDynamicEmailRequestToPEN",
+				"clientName" : "'"${inpClientName}"'",
+				"template_name" : "'"${templateName}"'",
+				"search_criteria" : "'"${searchCriteria}"'",
+				"search_window" : "'"${searchWindow}"'",
+				"maxDocumentsOccurs" : '${maxDocumentsOccurs}',
+				"UniqueFieldToGroupDocs" : "'"${uniqueFieldToGroupDocs}"'",
+				"skipDocumentGrouping" : "false",
+				"document_update_flag_path" : "sendPENAPIRequest",
+				"document_update_flag_value" : true,
+				"maxRetries" : 2,
+				"retrySleepTime" : 500,
+				"PENOauthUrl" : "'"${penOauthUrl}"'",
+				"PENGrantType" : "'"${grant_type}"'",
+				"PENScope" : "'"${penScope}"'",
+				"PENAppId" : "'"${penAppId}"'",
+				"PENAppSecret" : "'"${penAppSecret}"'"
+			}
+		}
+	},
+	"hookRecordType" : "hook",
+	"method" : "cron",
+	"spaceId" : '${inpConfigSpaceId}',
+	"target" : "hooks",
+	"executionOrder" : 0,
+	"locked" : false,
+	"name" : "'"${hookName}"'",
+	"status" : "AVAILABLE"
+}'
+
+# Check the JSON before deleting the old hook, so a bad property never leaves the space with no hook.
+if ! jq -e . <<< "$POSTPAYLOAD" > /dev/null 2>&1; then
+	echo "The hook JSON is not valid. Check the ${ENVIRO}.${inpClientName}.${hookName}.* values in elgsHook.properties"
+	exit 1
+fi
+
+# Never print the PEN secret.
+HIDE_SECRET='del(.. | .PENAppSecret?)'
+
+GET_RESULT=`curl -s -X GET "$HOST_URL/api/services/v1/hooks?name=$hookName&spaceId=$inpConfigSpaceId"`
+jq "$HIDE_SECRET" <<< "$GET_RESULT"
+echo 'List of available hook IDs'
+currentHooks=`echo "$GET_RESULT" | jq -r '.response[]|"\(.id)"'`
+if [[ -z "$currentHooks" ]]; then
+	echo "No hook(s) currently exist"
+else
+	echo "$currentHooks"
+	echo
+	if [[ $ACKNOWLEDGE_PROMPTS == true ]]; then
+		read -p "Starting delete hook process one by one, press enter to continue"
+	fi
+	for row in $(echo "$GET_RESULT" | jq -r '.response[] | @base64'); do
+		_jq() {
+			echo ${row} | base64 --decode | jq -r ${1}
+		}
+
+		echo
+		if [[ $ACKNOWLEDGE_PROMPTS == true ]]; then
+			read -p "Would you like to delete $(_jq '.id') yes or no:" COMP
+		fi
+		if [[ $COMP == yes ]]; then
+			DELETE_RESULT=`curl -s -X DELETE "$HOST_URL/api/services/v1/hooks/delete/$(_jq '.id')"`
+			jq "$HIDE_SECRET" <<< "$DELETE_RESULT"
+			if [[ -z "$deletedHooks" ]]; then
+				deletedHooks="${0##*/}: $(_jq '.id')"
+			else
+				deletedHooks="$deletedHooks, $(_jq '.id')"
+			fi
+		fi
+	done
+
+	if [[ $ACKNOWLEDGE_PROMPTS == false && ! -z "$deletedHooks" ]]; then
+		echo $deletedHooks >> $FILE_NAME
+	fi
+fi
+
+echo
+if [[ $ACKNOWLEDGE_PROMPTS == true ]]; then
+	read -p "Create sendBatchDynamicEmailRequestToPENProcessHook in $inpClientName SpaceId $inpConfigSpaceId (continue): continue"
+fi
+
+POST_RESULT=`curl -s -X POST "$HOST_URL/api/services/v1/hooks" -H "Content-Type: application/json" -d "${POSTPAYLOAD}"`
+echo
+jq "$HIDE_SECRET" <<< "$POST_RESULT"
+
+exit 0
